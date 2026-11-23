@@ -60,41 +60,41 @@ public class InspectAnimator {
             float l2 = Mth.lerp(easeOutQuad(delta), 0f,10f);
             float l3 = Mth.lerp(easeOutQuad(delta), 0f,40f);
             //? if <26.3 {
-            stack.mulPose(Axis.YP.rotationDegrees(k * l));
+            /*stack.mulPose(Axis.YP.rotationDegrees(k * l));
             stack.mulPose(Axis.ZP.rotationDegrees(k * l2));
             stack.mulPose(Axis.XP.rotationDegrees(l3));
-            //? } else {
-            /*stack.rotate(Axis.YP.rotationDegrees(k * l));
+            *///? } else {
+            stack.rotate(Axis.YP.rotationDegrees(k * l));
             stack.rotate(Axis.ZP.rotationDegrees(k * l2));
             stack.rotate(Axis.XP.rotationDegrees(l3));
-            *///? }
+            //? }
             l = Mth.lerp(easeOutQuad(delta), 0f,0.1f);
             l2 = Mth.lerp(easeOutQuad(delta), 0f,0.3f);
             stack.translate(l, l2, l);
         } else if (castTime > 45) {
             //? if <26.3 {
-            stack.mulPose(Axis.YP.rotationDegrees(k * -90));
+            /*stack.mulPose(Axis.YP.rotationDegrees(k * -90));
             stack.mulPose(Axis.ZP.rotationDegrees(k * 10));
             stack.mulPose(Axis.XP.rotationDegrees(40));
-            //? } else {
-            /*stack.rotate(Axis.YP.rotationDegrees(k * -90));
+            *///? } else {
+            stack.rotate(Axis.YP.rotationDegrees(k * -90));
             stack.rotate(Axis.ZP.rotationDegrees(k * 10));
             stack.rotate(Axis.XP.rotationDegrees(40));
-            *///? }
+            //? }
             stack.translate(0.1, 0.3, 0.1);
         } else if (castTime > 40) {
             float delta = 1.0f-((castTime-40)/5);
             float l = Mth.lerp(easeOutQuad(delta), -90f,90f);
             float l2 = Mth.lerp(easeOutQuad(delta), 10f,-10f);
             //? if <26.3 {
-            stack.mulPose(Axis.YP.rotationDegrees(k * l));
+            /*stack.mulPose(Axis.YP.rotationDegrees(k * l));
             stack.mulPose(Axis.ZP.rotationDegrees(k * l2));
             stack.mulPose(Axis.XP.rotationDegrees(40));
-            //? } else {
-            /*stack.rotate(Axis.YP.rotationDegrees(k * l));
+            *///? } else {
+            stack.rotate(Axis.YP.rotationDegrees(k * l));
             stack.rotate(Axis.ZP.rotationDegrees(k * l2));
             stack.rotate(Axis.XP.rotationDegrees(40));
-            *///? }
+            //? }
             float l3;
             l = Mth.lerp(easeOutQuad(delta), 0.1f,k * -0.25f);
             l2 = Mth.lerp(easeOutQuad(delta), 0.3f,-0.4f);
@@ -102,14 +102,14 @@ public class InspectAnimator {
             stack.translate(l,l2,l3);
         } else if (castTime > 5) {
             //? if <26.3 {
-            stack.mulPose(Axis.YP.rotationDegrees(k * 90));
+            /*stack.mulPose(Axis.YP.rotationDegrees(k * 90));
             stack.mulPose(Axis.ZP.rotationDegrees(k * -10));
             stack.mulPose(Axis.XP.rotationDegrees(40));
-            //? } else {
-            /*stack.rotate(Axis.YP.rotationDegrees(k * 90));
+            *///? } else {
+            stack.rotate(Axis.YP.rotationDegrees(k * 90));
             stack.rotate(Axis.ZP.rotationDegrees(k * -10));
             stack.rotate(Axis.XP.rotationDegrees(40));
-            *///? }
+            //? }
             stack.translate(k * -0.25,-0.4,-0.7);
         } else {
 
@@ -117,14 +117,14 @@ public class InspectAnimator {
             float l = Mth.lerp(easeOutQuad(delta), 90f,-90f);
             float l2 = Mth.lerp(easeOutQuad(delta), -10f,10f);
             //? if <26.3 {
-            stack.mulPose(Axis.YP.rotationDegrees(k * l));
+            /*stack.mulPose(Axis.YP.rotationDegrees(k * l));
             stack.mulPose(Axis.ZP.rotationDegrees(k * l2));
             stack.mulPose(Axis.XP.rotationDegrees(40));
-            //? } else {
-            /*stack.rotate(Axis.YP.rotationDegrees(k * l));
+            *///? } else {
+            stack.rotate(Axis.YP.rotationDegrees(k * l));
             stack.rotate(Axis.ZP.rotationDegrees(k * l2));
             stack.rotate(Axis.XP.rotationDegrees(40));
-            *///? }
+            //? }
             float l3;
             l = Mth.lerp(easeOutQuad(delta), k * -0.25f,0.1f);
             l2 = Mth.lerp(easeOutQuad(delta), -0.4f,0.3f);

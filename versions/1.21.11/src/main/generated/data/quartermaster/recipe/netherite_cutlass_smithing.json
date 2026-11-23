@@ -10,7 +10,7 @@
   ],
   "type": "minecraft:smithing_transform",
   "addition": "#minecraft:netherite_tool_materials",
-  "base": "quartermaster:netherite_cutlass",
+  "base": "quartermaster:diamond_cutlass",
   "result": {
     "id": "quartermaster:netherite_cutlass"
   },

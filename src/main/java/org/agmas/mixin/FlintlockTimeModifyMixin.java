@@ -39,8 +39,8 @@ public abstract class FlintlockTimeModifyMixin {
     @WrapMethod(method = "getChargingSounds")
     private
     //? if >=26.2 {
-    /*static
-    *///? }
+    static
+    //? }
     CrossbowItem.ChargingSounds changeSounds(ItemStack itemStack, Operation<CrossbowItem.ChargingSounds> original) {
         if (itemStack.is(ModItems.FLINTLOCK))
             return new CrossbowItem.ChargingSounds(

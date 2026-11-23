@@ -1,0 +1,4 @@
+- Netherite tool recipes fixed
+- Bamboo spears & mace fixed
+- New sounds added
+- Misc. fixes for 26.3

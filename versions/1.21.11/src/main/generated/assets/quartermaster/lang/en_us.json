@@ -25,7 +25,7 @@
   "enchantment.quartermaster.deadlock": "Deadlock",
   "enchantment.quartermaster.deadlock.desc": "Replaces parry damage and damage shielding, but stuns and disarming parried targets",
   "enchantment.quartermaster.earth_aspect": "Earth Aspect",
-  "enchantment.quartermaster.earth_aspect.desc": "Replaces abilities of Heavy-class weapons (excluding axes) with stuns. (eg. greataxe projectile now stuns rather than breaking shields, warhammers stun on right-click)",
+  "enchantment.quartermaster.earth_aspect.desc": "Adds stun abilities to Heavy-class weapons (excluding axes). (eg. greataxe projectile now stuns rather than breaking shields, warhammers stun on right-click)",
   "enchantment.quartermaster.earthquake": "Earthquake",
   "enchantment.quartermaster.earthquake.desc": "Victims hit by the right-click ability are Stunned.",
   "enchantment.quartermaster.excavate": "Excavate",

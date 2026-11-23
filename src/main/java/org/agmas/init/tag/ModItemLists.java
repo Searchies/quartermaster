@@ -75,6 +75,8 @@ public class ModItemLists {
                 bamboo_weapons.add(weapon.bamboo());
             }
         }
+        bamboo_weapons.add(ModItems.BAMBOO_MACE);
+        bamboo_weapons.add(ModItems.BAMBOO_SPEAR);
     }
 
     public static List<Item> ranged = List.of(

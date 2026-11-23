@@ -55,7 +55,7 @@ public class ModColors {
         tagTrimColors.put(ItemTags.PLANKS, WOOD);
 
         //? <26.2 {
-        trimColors.put(Ingredient.of(Items.BLACK_DYE), DyeColor.BLACK.getFireworkColor());
+        /*trimColors.put(Ingredient.of(Items.BLACK_DYE), DyeColor.BLACK.getFireworkColor());
         trimColors.put(Ingredient.of(Items.BLUE_DYE), DyeColor.BLUE.getFireworkColor());
         trimColors.put(Ingredient.of(Items.BROWN_DYE), DyeColor.BROWN.getFireworkColor());
         trimColors.put(Ingredient.of(Items.CYAN_DYE), DyeColor.CYAN.getFireworkColor());
@@ -71,8 +71,8 @@ public class ModColors {
         trimColors.put(Ingredient.of(Items.ORANGE_DYE), DyeColor.ORANGE.getFireworkColor());
         trimColors.put(Ingredient.of(Items.MAGENTA_DYE), DyeColor.MAGENTA.getFireworkColor());
         trimColors.put(Ingredient.of(Items.PINK_DYE), DyeColor.PINK.getFireworkColor());
-        //? } else {
-        /*trimColors.put(Ingredient.of(Items.DYE.black()), DyeColor.BLACK.getFireworkColor());
+        *///? } else {
+        trimColors.put(Ingredient.of(Items.DYE.black()), DyeColor.BLACK.getFireworkColor());
         trimColors.put(Ingredient.of(Items.DYE.blue()), DyeColor.BLUE.getFireworkColor());
         trimColors.put(Ingredient.of(Items.DYE.brown()), DyeColor.BROWN.getFireworkColor());
         trimColors.put(Ingredient.of(Items.DYE.cyan()), DyeColor.CYAN.getFireworkColor());
@@ -88,6 +88,6 @@ public class ModColors {
         trimColors.put(Ingredient.of(Items.DYE.orange()), DyeColor.ORANGE.getFireworkColor());
         trimColors.put(Ingredient.of(Items.DYE.magenta()), DyeColor.MAGENTA.getFireworkColor());
         trimColors.put(Ingredient.of(Items.DYE.pink()), DyeColor.PINK.getFireworkColor());
-        *///? }
+        //? }
     }
 }

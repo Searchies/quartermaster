@@ -24,7 +24,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 //? if >=26.3
-//import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -206,7 +206,7 @@ public class GreataxeItem extends EnchantableQMItem implements CustomHitSounds {
         if (canBeUsed(player,stack)) {
             player.swing(interactionHand,
                     //? if >=26.3
-                    //SwingAnimation.DEFAULT,
+                    SwingAnimation.DEFAULT,
                     true
             );
             player.resetAttackStrengthTicker();

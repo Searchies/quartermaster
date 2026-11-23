@@ -10,7 +10,7 @@
   ],
   "type": "minecraft:smithing_transform",
   "addition": "#minecraft:netherite_tool_materials",
-  "base": "quartermaster:netherite_sickle",
+  "base": "quartermaster:diamond_sickle",
   "result": {
     "id": "quartermaster:netherite_sickle"
   },

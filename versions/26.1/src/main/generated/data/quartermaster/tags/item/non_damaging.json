@@ -39,6 +39,14 @@
     {
       "id": "quartermaster:bamboo_spear",
       "required": false
+    },
+    {
+      "id": "quartermaster:bamboo_mace",
+      "required": false
+    },
+    {
+      "id": "quartermaster:bamboo_spear",
+      "required": false
     }
   ]
 }

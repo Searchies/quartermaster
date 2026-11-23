@@ -47,14 +47,14 @@ public abstract class PiercingWeaponMixin {
         boolean pogo = ModEnchants.getItemEnchant(livingEntity.getItemBySlot(equipmentSlot), livingEntity.level(), ModEnchants.BRITTLE) > 0;;
 
         //? if <26.1
-        AttackRange range = livingEntity.entityAttackRange();
+        //AttackRange range = livingEntity.entityAttackRange();
         //? if >=26.1
-        //AttackRange range = livingEntity.getAttackRangeWith(livingEntity.getItemBySlot(equipmentSlot));
+        AttackRange range = livingEntity.getAttackRangeWith(livingEntity.getItemBySlot(equipmentSlot));
         if (pogo &&!ProjectileUtil.getHitResultOnViewVector(livingEntity, Predicates.alwaysTrue(), range
                 //? if <26.1
-                .maxRange()
+                //.maxRange()
                 //? if >=26.1
-                //.maxReach()
+                .maxReach()
         ).getType().equals(HitResult.Type.MISS)) {
             livingEntity.setDeltaMovement(livingEntity.getViewVector(0f).multiply(-1.5f,-0.75f,-1.5f));
             //? if >=1.21.11 {

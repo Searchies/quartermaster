@@ -36,9 +36,9 @@ public abstract class SickleRangedDamageMixin extends Entity {
 						return b;
 					}
 					//? if >=26.3
-					//victim.setInvulnerableTime(0);
+					victim.setInvulnerableTime(0);
 					//? if <26.3
-					victim.invulnerableTime = 0;
+					//victim.invulnerableTime = 0;
 					float f = SicklesItem.calculateFalloff(le, victim);
 					boolean b = original.call(instance,source,damage*f);
 					victim.setDeltaMovement(oldVelocity.lerp(victim.getDeltaMovement(), f));

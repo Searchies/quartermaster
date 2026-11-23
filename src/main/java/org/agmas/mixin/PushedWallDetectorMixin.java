@@ -78,9 +78,9 @@ public abstract class PushedWallDetectorMixin extends Entity {
 				}
 				if (damage > 0) {
 					//? if <26.3
-					invulnerableTime = 0;
+					//invulnerableTime = 0;
 					//? if >=26.3
-					//setInvulnerableTime(0);
+					setInvulnerableTime(0);
 					hurtServer(serverLevel, damageSources().source(ModDamageTypes.WALL_IMPACT, getLastAttacker()), damage);
 					removeEffect(ModEffects.PUSHED);
 					setDeltaMovement(lastDeltaMovement.multiply(-2,-2,-2).add(0,-0.4,0));

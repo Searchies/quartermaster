@@ -10,7 +10,7 @@
   ],
   "type": "minecraft:smithing_transform",
   "addition": "#minecraft:netherite_tool_materials",
-  "base": "quartermaster:netherite_warhammer",
+  "base": "quartermaster:diamond_warhammer",
   "result": {
     "id": "quartermaster:netherite_warhammer"
   },

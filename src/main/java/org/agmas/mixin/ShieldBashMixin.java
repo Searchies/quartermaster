@@ -13,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 //? if >=26.3
-//import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -55,11 +55,11 @@ public abstract class ShieldBashMixin extends Entity {
     }
 
     //? if <26.3 {
-    @Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At("HEAD"))
+    /*@Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At("HEAD"))
     public void alwaysDisarmed(InteractionHand interactionHand, boolean bl, CallbackInfo ci) {
         Quartermaster.shieldBash((LivingEntity) (Object)this);
     }
-    //? }
+    *///? }
 
 
 }
