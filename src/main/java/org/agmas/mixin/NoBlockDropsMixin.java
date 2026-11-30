@@ -34,8 +34,10 @@ public abstract class NoBlockDropsMixin {
     private static List<ItemStack> createAttribute(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, @Nullable BlockEntity blockEntity, @Nullable Entity entity, ItemStack itemStack, Operation<List<ItemStack>> original) {
     *///? }
         if (entity != null) {
-            if (ModEnchants.getEnchant((LivingEntity) entity, ModEnchants.EXCAVATE) > 0) {
-                return List.of();
+            if (entity instanceof LivingEntity living) {
+                if (ModEnchants.getEnchant(living, ModEnchants.EXCAVATE) > 0) {
+                    return List.of();
+                }
             }
         }
         return original.call(blockState,serverLevel,blockPos,blockEntity,entity,itemStack);
