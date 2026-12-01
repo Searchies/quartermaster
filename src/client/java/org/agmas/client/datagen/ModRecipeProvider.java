@@ -1,10 +1,10 @@
 package org.agmas.client.datagen;
 
 //? if >=26.1 {
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-//? } else {
-/*import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
- *///? }
+/*import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+*///? } else {
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+ //? }
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.advancements.Advancement;
@@ -34,10 +34,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     //public HolderGetter<Item> items;
 
     //? if >=26.1 {
-    public ModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        //? } else {
-    /*public ModRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-    *///? }
+    /*public ModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        *///? } else {
+    public ModRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    //? }
         super(output, registriesFuture);
         //? if <1.21.1
         //items= registriesFuture.resultNow().lookupOrThrow(Registries.ITEM);
@@ -54,14 +54,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     //? if <=1.21.1
     //RecipeOutput output;
     //? if >=26.3 {
-    @Override
+    /*@Override
     protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, BootstrapContext<Recipe<?>> output1, BootstrapContext<Advancement> bootstrapContext1) {
         return new RecipeProvider(output1,bootstrapContext1) {
-            //? } else if >=1.21.4 {
-    /*@Override
+            *///? } else if >=1.21.4 {
+    @Override
     protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput output) {
         return new RecipeProvider(provider, output) {
-    *///? }
+    //? }
     @Override
     //? if >=1.21.4 {
     public void buildRecipes() {
@@ -259,8 +259,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .smelting(Ingredient.of(weapon.iron()),
                                 RecipeCategory.TOOLS,
                                 //? if >=26.1 {
-                                CookingBookCategory.MISC,
-                                 //?}
+                                /*CookingBookCategory.MISC,
+                                 *///?}
                                 weapon.weaponClass().equals(ModItems.WeaponClass.HEAVY) ? Items.COPPER_INGOT : Items.COPPER_NUGGET,
                                 0.1F,
                                 200)
@@ -271,8 +271,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .smelting(Ingredient.of(weapon.iron()),
                                 RecipeCategory.TOOLS,
                                 //? if >=26.1 {
-                                CookingBookCategory.MISC,
-                                 //?}
+                                /*CookingBookCategory.MISC,
+                                 *///?}
                                 weapon.weaponClass().equals(ModItems.WeaponClass.HEAVY) ? Items.IRON_INGOT : Items.IRON_NUGGET,
                                 0.1F,
                                 200)
@@ -283,8 +283,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .smelting(Ingredient.of(weapon.golden()),
                                 RecipeCategory.TOOLS,
                                 //? if >=26.1 {
-                                CookingBookCategory.MISC,
-                                 //?}
+                                /*CookingBookCategory.MISC,
+                                 *///?}
                                 weapon.weaponClass().equals(ModItems.WeaponClass.HEAVY) ? Items.GOLD_INGOT : Items.GOLD_NUGGET,
                                 0.1F,
                                 200)
@@ -335,9 +335,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern(pattern3)
                         .define('N', expensive ?
                                 //? if >=26.2
-                                Items.COPPER_BLOCK.weathering().unaffected()
+                                //Items.COPPER_BLOCK.weathering().unaffected()
                                 //? if <26.2
-                                //Items.COPPER_BLOCK
+                                Items.COPPER_BLOCK
                                 : Items.COPPER_INGOT)
                         .define('H', Items.STICK)
                         .unlockedBy("has_ingredient", has(Items.COPPER_INGOT))
@@ -351,6 +351,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('H', Items.STICK)
                         .unlockedBy("has_ingredient", has(Items.GOLD_INGOT))
                         .save(withConditions(output, ResourceConditions.registryContains(Registries.ITEM, weapon.name().withPrefix("golden_"))));
+
+
+                shaped(RecipeCategory.COMBAT, weapon.diamond())
+                        .pattern(pattern1)
+                        .pattern(pattern2)
+                        .pattern(pattern3)
+                        .define('N', expensive ? Items.DIAMOND_BLOCK : Items.DIAMOND)
+                        .define('H', Items.STICK)
+                        .unlockedBy("has_ingredient", has(Items.DIAMOND))
+                        .save(withConditions(output, ResourceConditions.registryContains(Registries.ITEM, weapon.name().withPrefix("diamond_"))));
 
                 SmithingTransformRecipeBuilder.smithing(
                         Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),

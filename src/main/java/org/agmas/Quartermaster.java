@@ -32,11 +32,11 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 //? if <26.3 {
-/*import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-*///? } else {
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-//? }
+//? } else {
+/*import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+*///? }
 import org.agmas.config.QMConfig;
 import org.agmas.init.ModEnchants;
 import org.agmas.init.*;
@@ -113,9 +113,9 @@ public class Quartermaster implements ModInitializer {
 				builder.withPool(LootPool.lootPool()
 						.setRolls(
 								//? if <26.3
-								//ConstantValue.exactly(1)
+								ConstantValue.exactly(1)
 								//? if >=26.3
-								ContextIntProviders.exactly(1)
+								//ContextIntProviders.exactly(1)
 						)
 						.add(
 								LootItem.lootTableItem(Items.BOOK)
@@ -136,9 +136,9 @@ public class Quartermaster implements ModInitializer {
 				builder.withPool(LootPool.lootPool()
 						.setRolls(
 								//? if <26.3
-								//ConstantValue.exactly(1)
+								ConstantValue.exactly(1)
 								//? if >=26.3
-								ContextIntProviders.exactly(1)
+								//ContextIntProviders.exactly(1)
 						)
 						.add(
 								LootItem.lootTableItem(Items.BOOK)
@@ -156,9 +156,9 @@ public class Quartermaster implements ModInitializer {
 					builder.withPool(LootPool.lootPool()
 							.setRolls(
 									//? if <26.3
-									//ConstantValue.exactly(1)
+									ConstantValue.exactly(1)
 									//? if >=26.3
-									ContextIntProviders.exactly(1)
+									//ContextIntProviders.exactly(1)
 							)
 							.add(
 									LootItem.lootTableItem(Items.BOOK)
@@ -175,9 +175,9 @@ public class Quartermaster implements ModInitializer {
 					builder.withPool(LootPool.lootPool()
 							.setRolls(
 									//? if <26.3
-									//ConstantValue.exactly(1)
+									ConstantValue.exactly(1)
 									//? if >=26.3
-									ContextIntProviders.exactly(1)
+									//ContextIntProviders.exactly(1)
 							)
 							.add(
 									LootItem.lootTableItem(Items.BOOK)
@@ -195,9 +195,9 @@ public class Quartermaster implements ModInitializer {
 					builder.withPool(LootPool.lootPool()
 							.setRolls(
 									//? if <26.3
-									//UniformGenerator.between(0, 1)
+									UniformGenerator.between(0, 1)
 									//? if >=26.3
-									ContextIntProviders.between(0,1)
+									//ContextIntProviders.between(0,1)
 							)
 							.add(
 									LootItem.lootTableItem(Items.BOOK)
@@ -215,9 +215,9 @@ public class Quartermaster implements ModInitializer {
 					builder.withPool(LootPool.lootPool()
 							.setRolls(
 									//? if <26.3
-									//UniformGenerator.between(0, 1)
+									UniformGenerator.between(0, 1)
 									//? if >=26.3
-									ContextIntProviders.between(0,1)
+									//ContextIntProviders.between(0,1)
 							)
 							.add(
 									LootItem.lootTableItem(Items.BOOK)
@@ -234,9 +234,9 @@ public class Quartermaster implements ModInitializer {
 					builder.withPool(LootPool.lootPool()
 							.setRolls(
 									//? if <26.3
-									//UniformGenerator.between(0, 1)
+									UniformGenerator.between(0, 1)
 									//? if >=26.3
-									ContextIntProviders.between(0,1)
+									//ContextIntProviders.between(0,1)
 							)
 							.add(
 									LootItem.lootTableItem(Items.BOOK)
@@ -255,9 +255,9 @@ public class Quartermaster implements ModInitializer {
 				builder.withPool(LootPool.lootPool()
 						.setRolls(
 								//? if <26.3
-								//UniformGenerator.between(0,1)
+								UniformGenerator.between(0,1)
 								//? if >=26.3
-								ContextIntProviders.between(0,1)
+								//ContextIntProviders.between(0,1)
 						)
 						.add(
 								LootItem.lootTableItem(Items.BOOK)

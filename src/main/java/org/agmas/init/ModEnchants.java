@@ -10,6 +10,7 @@ import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,9 +23,6 @@ import org.agmas.config.QMConfig;
 import org.agmas.porting.QMIdentifier;
 
 public class ModEnchants {
-
-    public static Holder.Reference<Enchantment> EMPTY_REF;
-    public static final ResourceKey<Enchantment> EMPTY = of("empty");
 
     public static ResourceKey<Enchantment> FROST_ASPECT = of("frost_aspect");
     public static final ResourceKey<Enchantment> EARTH_ASPECT = of("earth_aspect");
@@ -57,6 +55,8 @@ public class ModEnchants {
 
 
     public static final ResourceKey<Enchantment> WHATSAPP = of("whatsapp");
+    public static final ResourceKey<Enchantment> BART = of("bart");
+
 
     private static ResourceKey<Enchantment> of(String name) {
         return ResourceKey.create(Registries.ENCHANTMENT, QMIdentifier.of(name).id);
@@ -106,6 +106,21 @@ public class ModEnchants {
             if (source.getDirectEntity() instanceof LivingEntity livingEntity) {
                 if (EnchantmentHelper.getEnchantmentLevel(enchantHolder(entity.level(), ModEnchants.WHATSAPP), livingEntity) > 0) {
                     entity.level().playSound(null,entity.getPosition(0f).x,entity.getPosition(0f).y,entity.getPosition(0f).z,ModSounds.WHATSAPP, entity.getSoundSource());
+                }
+                if (EnchantmentHelper.getEnchantmentLevel(enchantHolder(entity.level(), ModEnchants.BART), livingEntity) > 0) {
+                    if (livingEntity.hasAttached(ModAttachments.BARTS)) {
+                        livingEntity.setAttached(ModAttachments.BARTS, livingEntity.getAttached(ModAttachments.BARTS)+1);
+                    } else {
+                        livingEntity.setAttached(ModAttachments.BARTS, 1);
+                    }
+
+                    if (livingEntity.getAttached(ModAttachments.BARTS) >= 5)  {
+                        livingEntity.level().playSound(null,livingEntity.getX(),livingEntity.getY(),livingEntity.getZ(),ModSounds.SUPER_BART, SoundSource.PLAYERS);
+                        livingEntity.removeAttached(ModAttachments.BARTS);
+                    } else {
+                        livingEntity.level().playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), ModSounds.BART, SoundSource.PLAYERS,1,1 + ((livingEntity.getAttached(ModAttachments.BARTS)-1)*0.2f));
+                    }
+                    Log.info(LogCategory.GENERAL,entity.getAttached(ModAttachments.BARTS)+"");
                 }
             }
 

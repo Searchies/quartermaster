@@ -8,6 +8,10 @@ import org.agmas.porting.QMIdentifier;
 
 public class ModAttachments {
 
+    public static final AttachmentType<Integer> BARTS = AttachmentRegistry.create(
+            QMIdentifier.of("barts").id,
+            integerBuilder -> integerBuilder.initializer(() -> 0).syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.targetOnly())
+    );
     public static final AttachmentType<Integer> CUTLASS_COMBO = AttachmentRegistry.create(
             QMIdentifier.of("cutlass_combo").id,
             integerBuilder -> integerBuilder.initializer(() -> 0).syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.targetOnly())

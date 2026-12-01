@@ -202,7 +202,10 @@ public abstract class LivingEntityMixin extends Entity {
 		}
 	}
 
+	//? if <26.2
 	@Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDD)V"))
+	//? if >=26.2
+	//@Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;dealDefaultKnockback(Lnet/minecraft/world/damagesource/DamageSource;FZ)V"))
 	public void simulateSickleAlwayUpKB(ServerLevel serverLevel, DamageSource damageSource, float f, CallbackInfoReturnable<Boolean> cir) {
 		if (damageSource.getWeaponItem() != null) {
 			if (damageSource.getWeaponItem().getItem() instanceof SicklesItem) {

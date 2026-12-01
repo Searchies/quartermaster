@@ -6,7 +6,7 @@ import net.fabricmc.loader.impl.util.log.LogCategory;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Holder;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -28,10 +28,10 @@ public class DeadlockLikeStatusHudElement implements HudElement {
     }
     @Override
     //? >=26.1 {
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
-    //? } else {
-    /*public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
-    *///?}
+    /*public void extractRenderState(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
+    *///? } else {
+    public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
+    //?}
         Player player = Minecraft.getInstance().player;
         if (player == null) return;
 

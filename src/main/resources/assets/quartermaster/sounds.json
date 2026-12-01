@@ -23,6 +23,14 @@
     "subtitle": "subtitles.quartermaster.cutlass_sweep",
     "sounds": ["quartermaster:cutlass_sweep"]
   },
+  "bart": {
+    "subtitle": "subtitles.quartermaster.bart",
+    "sounds": ["quartermaster:bart"]
+  },
+  "super_bart": {
+    "subtitle": "subtitles.quartermaster.super_bart",
+    "sounds": ["quartermaster:super_bart"]
+  },
   "parry": {
     "subtitle": "subtitles.quartermaster.parry",
     "sounds": ["quartermaster:parry"]

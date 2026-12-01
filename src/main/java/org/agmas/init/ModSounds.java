@@ -25,6 +25,9 @@ public class ModSounds {
     public static final SoundEvent FLINTLOCK_LOAD_1 = registerSound("flintlock_load_1");
     public static final SoundEvent FLINTLOCK_SHOOT = registerSound("flintlock_shoot");
 
+    public static final SoundEvent BART = registerSound("bart");
+    public static final SoundEvent SUPER_BART = registerSound("super_bart");
+
     private static SoundEvent registerSound(String id) {
         return Registry.register(BuiltInRegistries.SOUND_EVENT, QMIdentifier.of(id).id, SoundEvent.createVariableRangeEvent(QMIdentifier.of(id).id));
     }

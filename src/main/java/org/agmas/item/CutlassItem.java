@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
 //? if >=26.3
-import net.minecraft.util.Prediction;
+//import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -156,9 +156,9 @@ public class CutlassItem extends EnchantableQMItem implements CustomHitSounds {
                                 //? if >1.21.1 {
                                 livingEntity.drop(livingEntity.getMainHandItem(),false,
                                         //? if <26.3
-                                        //false
+                                        false
                                         //? if >=26.3
-                                        Prediction.PREDICTED
+                                        //Prediction.PREDICTED
                                 );
                                 //? }
                                 //? if <=1.21.1 {

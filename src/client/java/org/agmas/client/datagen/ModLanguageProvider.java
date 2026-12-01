@@ -2,10 +2,10 @@ package org.agmas.client.datagen;
 
 
 //? if >=26.1 {
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-//? } else {
-/*import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-*///? }
+/*import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+*///? } else {
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+//? }
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
 import org.agmas.client.QuartermasterClient;
@@ -18,10 +18,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
 
     //? if >=26.1 {
-    public ModLanguageProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
-    //? } else {
-    /*public ModLanguageProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
-     *///? }
+    /*public ModLanguageProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    *///? } else {
+    public ModLanguageProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+     //? }
         super(dataOutput, registryLookup);
     }   
 
@@ -34,6 +34,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add("enchantment.quartermaster.charged", "Charged");
         translationBuilder.add("enchantment.quartermaster.charged.desc", "Lowers damage of the Ranged ability, but adds extra charges depending on level.");
+
+        translationBuilder.add("enchantment.quartermaster.bart", "Bart");
+        translationBuilder.add("enchantment.quartermaster.bart.desc", "Bart");
 
         translationBuilder.add("enchantment.quartermaster.fling", "Fling");
         translationBuilder.add("enchantment.quartermaster.fling.desc", "Increases required hits by 1, but sends held items into the victim's inventory (or makes mobs drop their items)");
@@ -138,6 +141,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.quartermaster.rapier.coral", "Coral");
         translationBuilder.add("subtitles.quartermaster.cutlass_crit", "Cutlass Critical Hit");
         translationBuilder.add("subtitles.quartermaster.cutlass_sweep", "Cutlass Sweep");
+        translationBuilder.add("subtitles.quartermaster.heavy_weapon_crit", "Heavy Weapon Crit");
+        translationBuilder.add("subtitles.quartermaster.sickle_weak", "Sickle Sweeps");
+        translationBuilder.add("subtitles.quartermaster.cutlass_sprint_hit", "Cutlass Sprint Hit");
+        translationBuilder.add("subtitles.quartermaster.bart", "Bart");
         translationBuilder.add("subtitles.quartermaster.strong_shield_break", "Strong Shield Break");
         translationBuilder.add("subtitles.quartermaster.parry", "Parry");
         translationBuilder.add("subtitles.quartermaster.greataxe_hit", "Greataxe Ability Hit");

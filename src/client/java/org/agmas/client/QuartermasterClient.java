@@ -8,15 +8,15 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 //? if <26.1 {
-/*import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
-*///? } else {
-import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
- //? }
-//? if >=26.1 {
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 //? } else {
-/*import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-*///? }
+/*import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+ *///? }
+//? if >=26.1 {
+/*import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+*///? } else {
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+//? }
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -26,12 +26,12 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
 //? if <26.3
-//import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundSwingPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Items;
 //? if >=26.3
-import net.minecraft.world.item.component.SwingAnimation;
+//import net.minecraft.world.item.component.SwingAnimation;
 import org.agmas.client.render.hud.*;
 import org.agmas.init.ModEffects;
 import org.agmas.network.ServerboundUseShieldBashPacket;
@@ -47,8 +47,8 @@ import org.agmas.init.ModEntities;
 import org.agmas.init.ModParticles;
 import org.agmas.network.ServerboundInspectPacket;
 //? if <26.3 {
-/*import org.lwjgl.glfw.GLFW;
-*///? }
+import org.lwjgl.glfw.GLFW;
+//? }
 
 
 public class QuartermasterClient implements ClientModInitializer {
@@ -60,6 +60,7 @@ public class QuartermasterClient implements ClientModInitializer {
 	public static KeyMapping inspectAnimation;
 	public static LayerDefinition firstPersonHands;
 	public static ModelPart handsRoot;
+	BartHudElement bartHudElement;
 
 	@Override
 	public void onInitializeClient() {
@@ -73,14 +74,14 @@ public class QuartermasterClient implements ClientModInitializer {
 		handsRoot =QuartermasterClient.firstPersonHands.bakeRoot();
 
 		//? if <26.1 {
-		/*ParticleFactoryRegistry.getInstance().register(ModParticles.COLOR_CRIT, ColorCritParticle.InstantProvider::new);
+		ParticleFactoryRegistry.getInstance().register(ModParticles.COLOR_CRIT, ColorCritParticle.InstantProvider::new);
 		ParticleFactoryRegistry.getInstance().register(ModParticles.COLOR_SWEEP, ColorAttackSweepParticle.InstantProvider::new);
 		ParticleFactoryRegistry.getInstance().register(ModParticles.LANDING, WarhammerLandingParticle.InstantProvider::new);
-		*///? } else {
-		ParticleProviderRegistry.getInstance().register(ModParticles.COLOR_CRIT, ColorCritParticle.InstantProvider::new);
+		//? } else {
+		/*ParticleProviderRegistry.getInstance().register(ModParticles.COLOR_CRIT, ColorCritParticle.InstantProvider::new);
 		ParticleProviderRegistry.getInstance().register(ModParticles.COLOR_SWEEP, ColorAttackSweepParticle.InstantProvider::new);
 		ParticleProviderRegistry.getInstance().register(ModParticles.LANDING, WarhammerLandingParticle.InstantProvider::new);
-		//? }
+		*///? }
 
 
 		//? if >=1.21.9 {
@@ -94,12 +95,12 @@ public class QuartermasterClient implements ClientModInitializer {
 				new KeyMapping(
 						"key.quartermaster.inspect",
 						//? if <26.3 {
-						/*InputConstants.Type.KEYSYM,
+						InputConstants.Type.KEYSYM,
 						GLFW.GLFW_KEY_I,
-						*///? } else {
-						InputConstants.Type.KEYBOARD,
+						//? } else {
+						/*InputConstants.Type.KEYBOARD,
 						InputConstants.KEY_I,
-						//? }
+						*///? }
 						CATEGORY
 				));
 
@@ -133,6 +134,12 @@ public class QuartermasterClient implements ClientModInitializer {
 				QMIdentifier.of("sickle_range").id,
 				new SickleRangeHudElement()
 		);
+		bartHudElement = new BartHudElement();
+		HudElementRegistry.attachElementAfter(
+				VanillaHudElements.HOTBAR,
+				QMIdentifier.of("bart").id,
+				bartHudElement
+		);
 
 		ClientTickEvents.START_CLIENT_TICK.register((m)->{
 			Quartermaster.timeSinceShooting--;
@@ -143,14 +150,14 @@ public class QuartermasterClient implements ClientModInitializer {
 						while (m.options.keyAttack.consumeClick()) {
 							m.player.swing(InteractionHand.MAIN_HAND,
 									//? if >=26.3
-									SwingAnimation.DEFAULT,
+									//SwingAnimation.DEFAULT,
 									false
 							);
 							//? if <26.3 {
-							/*m.getConnection().send(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
-							*///? } else {
-							ClientPlayNetworking.send(new ServerboundUseShieldBashPacket(true));
-							//? }
+							m.getConnection().send(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+							//? } else {
+							/*ClientPlayNetworking.send(new ServerboundUseShieldBashPacket(true));
+							*///? }
 
 						}
 					}
@@ -159,6 +166,7 @@ public class QuartermasterClient implements ClientModInitializer {
 		});
 
 		ClientTickEvents.END_CLIENT_TICK.register((m)->{
+			bartHudElement.superBart -= 2;
 			if (m.player != null) {
 				while (inspectAnimation.consumeClick()) {
 					ClientPlayNetworking.send(new ServerboundInspectPacket(true));
@@ -166,16 +174,16 @@ public class QuartermasterClient implements ClientModInitializer {
 			}
 		});
 
-		ClientTickEvents.END_LEVEL_TICK.register((cpl)->{
+		ClientTickEvents.END_WORLD_TICK.register((cpl)->{
 			Quartermaster.registryAccess = cpl.registryAccess();
 		});
 	}
 
 	public static KeyMapping registerKeyMapping(KeyMapping keyMapping) {
 		//? if >=26.1 {
-		return KeyMappingHelper.registerKeyMapping(keyMapping);
-		//? } else {
-		/*return KeyBindingHelper.registerKeyBinding(keyMapping);
-		 *///? }
+		/*return KeyMappingHelper.registerKeyMapping(keyMapping);
+		*///? } else {
+		return KeyBindingHelper.registerKeyBinding(keyMapping);
+		 //? }
 	}
 }
